@@ -1,0 +1,43 @@
+# Describes the iPhone test app. The cloud Mac turns this into an Xcode project with XcodeGen.
+name: ShowMeTest
+options:
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  ShowMeTest:
+    type: application
+    platform: iOS
+    sources: [App]
+    scheme: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ca.bestsuperclips.showmetest
+    info:
+      path: Generated/App-Info.plist
+      properties:
+        CFBundleDisplayName: Show Me Test
+        UILaunchScreen: {}
+        NSMicrophoneUsageDescription: So the helper can hear you explain the problem.
+    dependencies:
+      - target: Broadcast
+  Broadcast:
+    type: app-extension
+    platform: iOS
+    sources: [Broadcast]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ca.bestsuperclips.showmetest.Broadcast
+    info:
+      path: Generated/Broadcast-Info.plist
+      properties:
+        CFBundleDisplayName: Show Me Test
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+          RPBroadcastProcessMode: RPBroadcastProcessModeSampleBuffer
